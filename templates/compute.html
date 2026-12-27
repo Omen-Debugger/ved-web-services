@@ -1,0 +1,235 @@
+<div class="compute-container">
+    <!-- Compute Engine Navbar -->
+    <nav class="compute-nav">
+        <div class="nav-left">
+            <span class="menu-toggle"><i class="fas fa-bars"></i></span>
+            <span class="nav-title">Compute Engine</span>
+        </div>
+        <div class="nav-right">
+            <span class="help-icon"><i class="fas fa-question-circle"></i> Help</span>
+            <span class="feedback-icon"><i class="fas fa-thumbs-up"></i></span>
+            <span class="refresh-icon"><i class="fas fa-sync-alt"></i></span>
+        </div>
+    </nav>
+
+    <div class="compute-main">
+        <!-- Compute Engine Sidebar -->
+        <div class="compute-sidebar">
+            <ul class="compute-menu">
+                <li class="menu-header">COMPUTE</li>
+                <li class="active">
+                    <a href="#">
+                        <i class="fas fa-server"></i> VM Instances
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-copy"></i> Instance templates
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-layer-group"></i> Instance groups
+                    </a>
+                </li>
+                
+                <li class="menu-header">STORAGE</li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-hdd"></i> Disks
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-camera"></i> Snapshots
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-image"></i> Images
+                    </a>
+                </li>
+                
+                <li class="menu-header">NETWORKING</li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-network-wired"></i> Load balancing
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="compute-content">
+            <div class="content-header">
+                <h1>VM Instances</h1>
+                <div class="header-actions">
+                    <button class="create-btn">
+                        <i class="fas fa-plus"></i> CREATE INSTANCE
+                    </button>
+                    <button class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> REFRESH
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stats-card">
+                    <h3>Usage & Resource Footprint</h3>
+                    <p class="update-time">Updated 21 minutes ago, showing daily trend</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Total VMs</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Instance Groups</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Disks</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Snapshots</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Images</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Reservations</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-footer">
+                        <a href="#"><i class="fas fa-external-link-alt"></i> View details in Asset Inventory</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cost-container">
+                <div class="cost-card">
+                    <h3>Cost and optimization</h3>
+                    <div class="cost-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div>
+                            <p class="cost-label">Compute Engine cost</p>
+                            <p class="cost-detail">This project is not linked to a billing account</p>
+                        </div>
+                    </div>
+                    <div class="cost-link">
+                        <a href="#"><i class="fas fa-external-link-alt"></i> View billing account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Instance Modal -->
+    <div id="createInstanceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Create a virtual machine instance</h2>
+            <p class="modal-subtitle">Configure your virtual machine as needed</p>
+            
+            <form id="createInstanceForm">
+                <div class="form-section">
+                    <h3>Basic configuration</h3>
+                    
+                    <div class="form-group">
+                        <label for="instanceName">Instance name</label>
+                        <input type="text" id="instanceName" required placeholder="e.g., my-vm-instance">
+                        <p class="form-hint">Use lowercase letters, numbers, or hyphens</p>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regionname">Region Name</label>
+                            <select id="regionname" required>
+                                <option value="">Select a region name</option>
+                                <option value="asiapacific(mumbai)">Asia Pacific (Mumbai)</option>
+                                <option value="asiapacific(hyderabad)">Asia Pacific (Hyderabad)</option>
+                                <option value="asiapacific(malaysia)">Asia Pacific (Malaysia)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                        
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>Machine configuration</h3>
+                    
+                    <div class="form-group">
+                        <label for="machineType">Machine type</label>
+                        <select id="machineType" required>
+                            <option value="">Select machine type</option>
+                            <option value="t2.micro">t2-micro (2 vCPU, 1 GB memory)</option>
+                            <!-- <option value="e2-small">e2-small (2 vCPU, 2 GB memory)</option>
+                            <option value="n1-standard-1">n1-standard-1 (1 vCPU, 3.75 GB memory)</option> -->
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="architecture">Architecture</label>
+                        <select id="arch" required>
+                            <option value="">Select Architecture</option>
+                            <option value="x86">64-bit (x86)</option>
+                            <option value="Arm">64-bit (Arm)</option>
+                        </select>
+                    
+                    <!-- <div class="form-group">
+                        <label for="container">Container (optional)</label>
+                        <input type="text" id="container" placeholder="e.g., nginx:latest">
+                        <p class="form-hint">Specify a container image to deploy</p>
+                    </div> -->
+                </div>
+                
+                <!-- <div class="form-section">
+                    <h3>Boot disk</h3> -->
+                    
+                    <div class="form-group">
+                        <label for="bootDisk">Operating system</label>
+                        <select id="os" required>
+                            <option value="">Select an OS</option>
+                            <!-- <option value="amazonlinux-x86">Amazon Linux 2023 AMI (64-bit x86) - ami-002f6e91abff6eb96</option>
+                            <option value="amazonlinux-arm">Amazon Linux 2023 AMI (64-bit Arm) - ami-0515da4bec0819859</option>
+                            <option value="centos-7">Ubuntu (64-bit x86) - ami-0e35ddab05955cf57</option>
+                            <option value="windows-2019">Ununtu (64-bit Arm) - ami-0429d68a1cd41ca80</option> -->
+                            <option value="linux">Linux</option>
+                            <option value="ubuntu">Ubuntu</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="howmanyinstances?">How Many Instances?<label>
+                        <input type="text" id="howmanyinstances" required placeholder="e.g., 1,2,3" mmin="1" max="8">
+                        <p class="form-hint">Use lowercase letters, uppercase letters, special char, numbers, or hyphens</p>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="keyname">Key Name<label>
+                        <input type="text" id="keyname" required placeholder="e.g., User_key">
+                        <p class="form-hint">Use lowercase letters, uppercase letters, special char, numbers, or hyphens</p>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="diskSize">Disk size (GB)</label>
+                        <input type="number" id="diskSize" value="10" min="10" max="65536">
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">Cancel</button>
+                    <button type="submit" class="create-btn">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

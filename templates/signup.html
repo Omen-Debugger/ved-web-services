@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Web Services - Free Tier</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/signup.css') }}">
+    <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+    <style>
+        /* Minimal required CSS to hide Google elements */
+        .goog-te-banner-frame, .goog-te-combo, .skiptranslate { display: none !important; }
+        body { top: 0 !important; }
+    </style>
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="top-nav">
+        <div class="nav-top">
+            <div class="logo">VWS</div>
+            <div class="nav-links">
+                <a href="{{url_for('about.about')}}" >About VWS</a>
+                <a href="{{url_for('contact.contact_us')}}">Contact Us</a>
+                <a href="#">Support </a>
+                <div id="google_translate_element" style="display: none;"></div>
+                <div class="language-dropdown">
+                    <a class="language-toggle">English <i class="fas fa-caret-down"></i></button>
+                    <div class="language-menu">
+                        <a href="#" data-lang="de">Deutsch</a>
+                        <a href="#" data-lang="en">English</a>
+                        <a href="#" data-lang="es">Español</a>
+                        <a href="#" data-lang="fr">Français</a>
+                        <a href="#" data-lang="it">Italiano</a>
+                    </div>
+                </div>
+                <a href="#" onclick="openModal('loginModal')">Sign In</a>
+                <button class="create-account" onclick="openModal('signupModal')">Create a VWS Account</button>
+                <button class="theme-toggle"><i class="fas fa-moon"></i></button>
+            </div>
+        </div>
+        <div class="nav-bottom">
+            <a href="#">Products</a>
+            <a href="#">Solutions</a>
+            <a href="#">Pricing</a>
+            <a href="#">Documentation</a>
+            <a href="#">Learn</a>
+            <a href="#">Partner Network</a>
+            <a href="#">VWS Marketplace</a>
+            <a href="#">Customer Enablement</a>
+            <a href="#">Events</a>
+            <a href="#">Explore More</a>
+            <i class="fas fa-search"></i>
+        </div>
+    </nav>
+
+    <!-- Main Content (remainder of your existing content stays exactly the same) -->
+    <div class="container blue-bg">
+        <div class="content-wrapper">
+            <h1>Virtual Web Services</h1>
+            <p class="experience-text">Gain Hands-on Experience with the VWS Free Tier</p>
+            <div class="button-space"></div>
+            <button class="create-account-btn" onclick="openModal('signupModal')">Create a Free Account</button>
+        </div>
+    </div>
+
+    <div class="container bordered">
+        <h2>Three Types of Offers</h2>
+        <p>More than 10+ products are available on VWS today. Three different types of free offers are available depending on the product used. Click an icon below to explore our offers.</p>
+        <div class="offers">
+            <div class="offer">
+                <h3>Free Trials</h3>
+                <i class="fas fa-stopwatch"></i>
+                <a href="#" class="learn-more">Click to Learn More</a>
+            </div>
+            <div class="offer">
+                <h3>12 months free</h3>
+                <i class="fas fa-calendar"></i>
+                <a href="#" class="learn-more">Click to Learn More</a>
+            </div>
+            <div class="offer">
+                <h3>Always free</h3>
+                <i class="fas fa-infinity"></i>
+                <a href="#" class="learn-more">Click to Learn More</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="get-product">Explore Top Product Categories</h2>
+        <div class="categories">
+            <button class="category"><i class="fas fa-microchip"></i><br>Compute</button>
+            <button class="category"><i class="fas fa-database"></i><br>Database</button>
+            <button class="category"><i class="fas fa-hdd"></i><br>Storage</button>
+            <button class="category"><i class="fas fa-cube"></i><br>Containers</button>
+            <button class="category"><i class="fas fa-mobile-alt"></i><br>Web & Mobile Apps</button>
+            <button class="category"><i class="fas fa-cloud"></i><br>Serverless</button>
+            <button class="category"><i class="fas fa-brain"></i><br>Machine Learning</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <h2 class="get-started-heading">Get Started</h2>
+        <div class="get-started">
+            <div class="start-section">
+                <i class="fas fa-user-plus"></i>
+                <h3>Sign up for a Free VWS account</h3>
+                <p>Creating a VWS account is free and gives you immediate access to the VWS Free Tier</p>
+            </div>
+            <div class="start-section">
+                <i class="fas fa-clock"></i>
+                <h3>10 minute tutorials</h3>
+                <p>Explore and learn with easy-to-follow tutorials for multiple use cases</p>
+            </div>
+            <div class="start-section">
+                <i class="fas fa-tools"></i>
+                <h3>Start building in the console</h3>
+                <p>Build your production solution quickly and easily once you're ready</p>
+            </div>
+        </div>
+        <div class="additional-sections">
+            <div class="extra-section">
+                <h3>Getting started resource center</h3>
+                <p>Explore hands-on tutorials, getting started guides, and learn about cloud essentials.</p>
+                <a href="#" class="learn-more">Start Learning <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="extra-section">
+                <h3>Developer center</h3>
+                <p>The VWS Developer Center provides developmental tools and learning resources to enhance your skills.</p>
+                <a href="#" class="learn-more">Visit Developer Center <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="extra-section">
+                <h3>Join the community</h3>
+                <p>Connect with a builder community to grow your career and skills in the cloud.</p>
+                <a href="#" class="learn-more">Learn More <i class="fas fa-arrow-right"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Learn About VWS</h3>
+                <ul>
+                    <li><a href="#">What Is VWS?</a></li>
+                    <li><a href="#">What Is Cloud Computing?</a></li>
+                    <li><a href="#">VWS Accessibility</a></li>
+                    <li><a href="#">What Is DevOps?</a></li>
+                    <li><a href="#">What Is a Container?</a></li>
+                    <li><a href="#">What Is a Data Lake?</a></li>
+                    <li><a href="#">What Is Artificial Intelligence (AI)?</a></li>
+                    <li><a href="#">What Is Generative AI?</a></li>
+                    <li><a href="#">What Is Machine Learning (ML)?</a></li>
+                    <li><a href="#">VWS Cloud Security</a></li>
+                    <li><a href="#">What's New</a></li>
+                    <li><a href="#">Blogs</a></li>
+                    <li><a href="#">Press Releases</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Resources for VWS</h3>
+                <ul>
+                    <li><a href="#">Getting Started</a></li>
+                    <li><a href="#">Training and Certification</a></li>
+                    <li><a href="#">VWS Solutions Library</a></li>
+                    <li><a href="#">Architecture Center</a></li>
+                    <li><a href="#">Product and Technical FAQs</a></li>
+                    <li><a href="#">Analyst Reports</a></li>
+                    <li><a href="#">VWS Partners</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Developers on VWS</h3>
+                <ul>
+                    <li><a href="#">Developer Center</a></li>
+                    <li><a href="#">SDKs & Tools</a></li>
+                    <li><a href="#">.NET on VWS</a></li>
+                    <li><a href="#">Python on VWS</a></li>
+                    <li><a href="#">Java on VWS</a></li>
+                    <li><a href="#">PHP on VWS</a></li>
+                    <li><a href="#">JavaScript on VWS</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Help</h3>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Get Expert Help</a></li>
+                    <li><a href="#">Knowledge Center</a></li>
+                    <li><a href="#">VWS Support Overview</a></li>
+                    <li><a href="#">Legal</a></li>
+                    <li><a href="#">VWS Careers</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <button class="footer-create-account" onclick="openModal('signupModal')">Create an VWS Account</button>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fas fa-podcast"></i></a>
+                    <a href="#"><i class="fas fa-envelope"></i></a>
+                </div>
+                <p>Virtual Web Services is committed to diversity: Supporting all backgrounds and abilities.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-links">
+                <span>Language:</span>
+                <a data-lang="de">Deutsch</a>
+                <a data-lang="en">English</a>
+                <a data-lang="es">Español</a>
+                <a data-lang="fr">Français</a>
+                <a data-lang="it">Italiano</a>
+            </div>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Site Terms</a>
+                <a href="#">Cookie Preferences</a>
+            </div>
+            <p>© 2025, Virtual Web Services, Inc., or its affiliates. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Modals (keep your existing modal HTML exactly as is) -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('loginModal')">×</span>
+            <h2>Sign In</h2>
+            <div id="loginMessages">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        {% if category == "login_error" %}
+                            <p class="login-error">{{ message }}</p>
+                        {% endif %}
+                    {% endfor %}
+                {% endif %}
+                {% endwith %}
+            </div>
+            <form method="POST" action="{{ url_for('login.login') }}" id="loginForm">
+                <div class="form-group">
+                    <input type="hidden" name="action" value="login">
+                    <input type="email" name="email" id="loginEmail" placeholder="Enter your email" required autocomplete="email">
+                    <input type="password" name="password" id="loginPassword" placeholder="Password" required autocomplete="current-password">
+                    <button type="submit" class="submit-btn">Sign In</button>
+                    <p class="modal-link">New to VWS? <a onclick="closeModal('loginModal'); openModal('signupModal')" class="switch-link">Create account</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('signupModal')">×</span>
+            <h2>Sign Up</h2>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    {% if category == "signup_error" or category == "success" %}
+                        <p class="{{ category }}">{{ message }}</p>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+            {% endwith %}
+            <form method="POST" action="{{ url_for('signup.signup') }}" onsubmit="return validateSignup()">
+                <div class="form-group">
+                    <input type="hidden" name="action" value="signup">
+                    <input type="text" name="name" placeholder="Full Name" required autocomplete="name">
+                    <input type="email" name="email" placeholder="Email" required autocomplete="email">
+                    <input type="password" id="password" name="password" placeholder="Password" required autocomplete="new-password">
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm Password" required autocomplete="new-password">
+                    <button type="submit" class="submit-btn">Sign Up</button>
+                    <p class="modal-link">Already have an account? <a onclick="closeModal('signupModal'); openModal('loginModal')" class="switch-link">Sign In</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Chatbot Floating Button and UI -->
+    <div class="chatbot-container">
+        <!-- Floating Button -->
+        <button id="chatbot-toggle" class="chatbot-button">
+            <i class="fas fa-comment-dots"></i>
+        </button>
+    
+    <!-- Chatbot UI -->
+        <div id="chatbot-ui" class="chatbot-ui">
+            <div class="chatbot-header">
+                <h3>ASK MADDY</h3>
+                <p>GET GUIDANCE AND HELP FROM MADDY: VWS AI ASSISTANT</p>
+                <button id="chatbot-close" class="chatbot-close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+      
+            <div id="chatbot-messages" class="chatbot-messages">
+                <!-- Welcome Message -->
+                <div class="chatbot-welcome">
+                    <p>Want help getting started?</p>
+                    <p>Tell us a little bit about what you're looking for.</p>
+                </div>
+            
+      
+            <!-- Quick Questions -->
+            
+                <button class="quick-question-btn" data-question="I want to learn about VWS products and services">
+                I want to learn about VWS products and services
+                </button>
+                <button class="quick-question-btn" data-question="I need technical support">
+                I need technical support
+                </button>
+                <button class="quick-question-btn" data-question="What is VWS?">
+                What is VWS?
+                </button>
+            </div>
+      
+            <!-- Input Area -->
+            <div class="chatbot-input">
+                <input type="text" id="chatbot-input-field" placeholder="Type your question here...">
+                <button id="chatbot-send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/signup.js') }}"></script>
+</body>
+</html>

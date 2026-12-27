@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VWS Loading Screen</title>
+    <script>
+        window.onload = function () {
+            // Check if user is on mobile
+            const isMobile = /Mobi|Android/i.test(navigator.userAgent);
+            // Redirect after 2 seconds for laptops, 3 seconds for phones
+            const delay = isMobile ? 3000 : 2000;
+            setTimeout(() => {
+                // Redirect to the appropriate route after the delay
+                window.location.href = "/signup";
+            }, delay);
+        };
+    </script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        /* Default background for light mode */
+        body {
+            background: #fff;
+            color: #333;
+        }
+
+        .logo {
+            width: 35vw;
+            max-width: 150px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        .from-frsh-container {
+            position: absolute;
+            bottom: 8vh;
+            text-align: center;
+        }
+
+        .from-text {
+            font-size: calc(10px + 1vw); /* Scales gracefully on devices */
+            font-family: 'Roboto', sans-serif; /* Modern and clean */
+            color: #333; /* Default color for light mode */
+        }
+
+        .frsh-text {
+            font-size: calc(16px + 1.5vw); /* Scales for different screen sizes */
+            font-weight: bold;
+            color: #FDD835;
+            font-family: 'Poppins', sans-serif; /* Stylish and balanced font */
+        }
+
+        /* Dark mode background and "from" color */
+        @media (prefers-color-scheme: dark) {
+            body {
+                background: #000000;
+                color: #fff;
+            }
+
+            .from-text {
+                color: #fff; /* White for dark mode */
+            }
+
+            .frsh-text {
+                color: #FFD700; /* Slightly brighter yellow for dark mode */
+            }
+        }
+
+    </style>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Logo -->
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="VWS Logo" class="logo">
+
+    <!-- Footer Text -->
+    <div class="from-frsh-container">
+        <div class="from-text">from</div>
+        <div class="frsh-text">Ved Software & Solutions</div>
+    </div>
+</body>
+</html>

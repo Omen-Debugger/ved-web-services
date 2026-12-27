@@ -1,0 +1,216 @@
+<div class="storage-container">
+    <!-- Storage Navbar -->
+    <nav class="storage-nav">
+        <div class="nav-left">
+            <span class="menu-toggle"><i class="fas fa-bars"></i></span>
+            <span class="nav-title">Cloud Storage</span>
+        </div>
+        <div class="nav-right">
+            <span class="help-icon"><i class="fas fa-question-circle"></i> Help</span>
+            <span class="feedback-icon"><i class="fas fa-thumbs-up"></i></span>
+            <span class="refresh-icon"><i class="fas fa-sync-alt"></i></span>
+        </div>
+    </nav>
+
+    <div class="storage-main">
+        <!-- Storage Sidebar -->
+        <div class="storage-sidebar">
+            <ul class="storage-menu">
+                <li class="menu-header">STORAGE</li>
+                <li class="active">
+                    <a href="#">
+                        <i class="fas fa-database"></i> Overview
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-archive"></i> Buckets
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-chart-line"></i> Monitoring
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </li>
+                
+                <li class="menu-header">INTELLIGENCE</li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-lightbulb"></i> Storage Insights
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-chart-pie"></i> Datasets
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fas fa-sliders-h"></i> Configuration
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="storage-content">
+            <div class="content-header">
+                <h1>Buckets</h1>
+                <div class="header-actions">
+                    <button class="create-btn" id="createBucketBtn">
+                        <i class="fas fa-plus"></i> CREATE BUCKET
+                    </button>
+                    <button class="refresh-btn">
+                        <i class="fas fa-sync-alt"></i> REFRESH
+                    </button>
+                </div>
+            </div>
+
+            <div class="stats-container">
+                <div class="stats-card">
+                    <h3>Storage Usage & Analytics</h3>
+                    <p class="update-time">Updated 15 minutes ago, showing daily trend</p>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-label">Total Buckets</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Objects Count</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Total Storage</div>
+                            <div class="stat-value">0 GB</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Public Buckets</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Encrypted</div>
+                            <div class="stat-value">0%</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-label">Versioning</div>
+                            <div class="stat-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stats-footer">
+                        <a href="#"><i class="fas fa-external-link-alt"></i> View detailed analytics</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cost-container">
+                <div class="cost-card">
+                    <h3>Cost and optimization</h3>
+                    <div class="cost-item">
+                        <i class="fas fa-dollar-sign"></i>
+                        <div>
+                            <p class="cost-label">Storage cost</p>
+                            <p class="cost-detail">This project is not linked to a billing account</p>
+                        </div>
+                    </div>
+                    <div class="cost-link">
+                        <a href="#"><i class="fas fa-external-link-alt"></i> View billing account</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Bucket Modal -->
+    <div id="createBucketModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2>Create a storage bucket</h2>
+            <p class="modal-subtitle">Configure your bucket settings</p>
+            
+            <form id="createBucketForm">
+                <div class="form-section">
+                    <h3>Basic configuration</h3>
+                    
+                    <div class="form-group">
+                        <label for="bucketName">Bucket name</label>
+                        <input type="text" id="bucketName" required placeholder="e.g., my-storage-bucket">
+                        <p class="form-hint">Use lowercase letters, numbers, hyphens or underscores</p>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="regionname">Region Name</label>
+                            <select id="region" required>
+                                <option value="">Select Region Name</option>
+                                <option value="ap-south-1">Asia Pacific (Mumbai)</option>
+                                <option value="ap-southeast-1">Asia Pacific (Singapore)</option>
+                                <option value="ap-southeast-2">Asia Pacific (Sydney)</option>
+                            </select>
+                        </div>
+                        
+                        <!-- <div class="form-group">
+                            <label for="storageLocation">Storage location</label>
+                            <select id="storageLocation" required>
+                                <option value="">Select location</option>
+                                <option value="us-central1">US Central (Iowa)</option>
+                                <option value="europe-west1">Europe West (Belgium)</option>
+                                <option value="asia-east1">Asia East (Taiwan)</option>
+                            </select>
+                        </div> -->
+                    </div>
+                </div>
+                
+                <!-- <div class="form-section">
+                    <h3>Advanced settings</h3> -->
+                    
+                    <!-- <div class="form-group">
+                        <label for="storageClass">Default storage class</label>
+                        <select id="storageClass" required>
+                            <option value="standard">Standard</option>
+                            <option value="nearline">Nearline</option>
+                            <option value="coldline">Coldline</option>
+                            <option value="archive">Archive</option>
+                        </select>
+                    </div> -->
+                    
+                    <!-- <div class="form-row">
+                        <div class="form-group">
+                            <label for="accessControl">Access control</label>
+                            <select id="accessControl" required>
+                                <option value="uniform">Uniform (bucket-level only)</option>
+                                <option value="fine-grained">Fine-grained (object-level)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="encryption">Encryption</label>
+                            <select id="encryption" required>
+                                <option value="google-managed">Google-managed keys</option>
+                                <option value="customer-managed">Customer-managed keys</option>
+                            </select>
+                        </div>
+                    </div> -->
+                    
+                    <!-- <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="enableVersioning">
+                            <label for="enableVersioning">Enable object versioning</label>
+                        </div>
+                    </div> -->
+                <!-- </div> -->
+                
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn">Cancel</button>
+                    <button type="submit" class="create-btn">Create</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

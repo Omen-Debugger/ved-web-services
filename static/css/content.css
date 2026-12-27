@@ -1,0 +1,282 @@
+:root {
+    --primary-color: #4285f4;
+    --secondary-color: #34a853;
+    --accent-color: #ea4335;
+    --text-color: #202124; /* Default light mode text */
+    --bg-color: #f8f9fa; /* Default light mode background */
+    --sidebar-bg: #ffffff; /* Default light mode sidebar */
+    --sidebar-width: 250px;
+    --hover-bg: rgba(0, 0, 0, 0.05); /* Default light mode hover */
+    --border-color: rgba(0, 0, 0, 0.1); /* Default light mode border */
+}
+
+.dark-mode {
+    --text-color: #e8eaed; /* Dark mode text */
+    --bg-color: #202124; /* Dark mode background */
+    --sidebar-bg: #2d2e30; /* Dark mode sidebar */
+    --hover-bg: rgba(255, 255, 255, 0.05); /* Dark mode hover */
+    --border-color: rgba(255, 255, 255, 0.1); /* Dark mode border */
+}
+
+/* Base Styles */
+body {
+    font-family: 'Google Sans', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Top Navbar */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 20px;
+    background-color: var(--sidebar-bg);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: relative;
+    z-index: 900;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.menu-toggle {
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-color);
+}
+
+.logo {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+.new-project-btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: opacity 0.2s;
+}
+
+.new-project-btn:hover {
+    opacity: 0.9;
+}
+
+.search-icon, .notification-icon, .more-options, .theme-toggle {
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: var(--text-color);
+    transition: color 0.2s;
+}
+
+.search-icon:hover, .notification-icon:hover, .more-options:hover, .theme-toggle:hover {
+    color: var(--primary-color);
+}
+
+.profile-circle {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--primary-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    cursor: pointer;
+    margin-left: 15px;
+    user-select: none;
+    transition: transform 0.2s;
+}
+
+.profile-circle:hover {
+    transform: scale(1.05);
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background-color: var(--sidebar-bg);
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    transform: translateX(-100%);
+    z-index: 1000;
+}
+
+.sidebar.active {
+    transform: translateX(0);
+}
+
+.sidebar-nav-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.sidebar-menu-toggle {
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: none;
+    color: var(--text-color);
+}
+
+.sidebar-subheader {
+    padding: 10px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-subheader h3 {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.sidebar .logo {
+    font-weight: bold;
+    font-size: 1.3rem;
+    color: var(--primary-color);
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 17px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.sidebar-close {
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--text-color);
+    transition: color 0.2s;
+    position: absolute;
+    right: 20px;
+}
+
+.sidebar-close:hover {
+    color: var(--accent-color);
+}
+
+.sidebar-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-menu li a {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.sidebar-menu li a:hover {
+    background-color: var(--hover-bg);
+}
+
+.sidebar-menu li a i {
+    margin-right: 10px;
+    width: 20px;
+    text-align: center;
+}
+
+/* Content Area */
+.content-area {
+    margin-left: 0;
+   
+    transition: margin-left 0.3s ease;
+    min-height: calc(100vh - 64px);
+}
+
+/* Profile Dropdown */
+.profile-dropdown {
+    position: absolute;
+    right: 20px;
+    top: 60px;
+    background-color: var(--sidebar-bg);  /* Uses the same bg as sidebar */
+    color: var(--text-color);  /* Text color matches theme */
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    padding: 8px 0;
+    display: none;
+    z-index: 1000;
+    min-width: 160px;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.profile-dropdown a {
+    display: block;
+    padding: 10px 20px;
+    color: var(--text-color);
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.profile-dropdown a:hover {
+    background-color: var(--hover-bg);
+}
+
+/* Dark mode specific adjustments */
+.dark-mode .profile-dropdown {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+    
+}
+.dark-mode .profile-dropdown a{
+    color:#ffff;
+}
+.dark-mode .profile-dropdown a:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    
+}
+
+/* Responsive Styles */
+@media (min-width: 768px) {
+    .sidebar.active ~ .content-area {
+        margin-left: var(--sidebar-width);
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar-menu-toggle {
+        display: block;
+    }
+    
+    .nav-left, .nav-right {
+        gap: 15px;
+    }
+    
+    .content-area {
+        padding: 15px;
+    }
+}
+
+/* Animation for dropdown */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-dropdown {
+    animation: fadeIn 0.2s ease-out forwards;
+}

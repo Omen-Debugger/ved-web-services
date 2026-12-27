@@ -1,0 +1,163 @@
+    <div class="dashboard-container">
+        <!-- Unified Welcome Container -->
+        <div class="welcome-card">
+            <div class="welcome-header">
+                <h1>Welcome, {{ session.get('user_name', 'User') }}</h1>
+                <p class="subtitle">You're working in DataVision Project</p>
+            </div>
+            
+            <div class="project-details">
+                <div class="project-info">
+                    <span>Project number: 960579219324</span>
+                    <button class="copy-btn" data-text="960579219324">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+                <div class="project-info">
+                    <span>Project ID: ved-lang-client-0582795182</span>
+                    <button class="copy-btn" data-text="gen-lang-client-0582795182">
+                        <i class="far fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="dashboard-links">
+                <a href="#" class="dashboard-link">Dashboard</a>
+                <a href="#" class="dashboard-link">CloudBase</a>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <section class="action-buttons">
+            <button class="action-btn">
+                <i class="fas fa-plus"></i> Create a VM
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-plus"></i> Use API Services
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-plus"></i> Deploy an application
+            </button>
+            <button class="action-btn">
+                <i class="fas fa-plus"></i> Create a Storage Bucket
+            </button>
+        </section>
+
+        <!-- Event Section -->
+        <section class="event-section">
+            <div class="event-card">
+                <h3>Join us For the Launch Event of VWS, April 25 in India</h3>
+                <button id="registerBtn" class="register-btn">Register now</button>
+            </div>
+        </section>
+
+        <!-- Quick Access -->
+        <section class="quick-access">
+            <h2>Quick access</h2>
+            <div class="quick-access-buttons">
+                <button class="quick-btn">
+                    <i class="fas fa-code"></i> APIs and Services
+                </button>
+                <button class="quick-btn">
+                    <i class="fas fa-database"></i> Cloud Storage
+                </button>
+                <button class="quick-btn">
+                    <i class="fas fa-server"></i> Compute Engine
+                </button>
+                <button class="quick-btn">
+                    <i class="fas fa-user-shield"></i> IAM & Admin
+                </button>
+            </div>
+            <button class="view-all-btn">
+                <i class="fas fa-ellipsis-h"></i> View ALL products
+            </button>
+        </section>
+
+        <!-- Footer -->
+        <footer class="dashboard-footer">
+            <h2>Big Requirement? Don't Feel We Are Limited</h2>
+            <p>Let's go beyond limits</p>
+            <button class="contact-btn">Tell us more about your requirement</button>
+        </footer>
+
+        <!-- Registration Modal -->
+        <div id="registrationModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn">&times;</span>
+                <h3>Event Registration</h3>
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="email">Enter your Gmail address:</label>
+                        <input type="email" id="email" required placeholder="your@gmail.com">
+                    </div>
+                    <button type="submit" class="submit-btn">Register Now</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Success Toast -->
+        <div id="successToast" class="toast">
+            <p>Thanks for Registration!</p>
+        </div>
+    </div>
+
+    <!-- Requirements Modal -->
+    <div id="requirementsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeRequirements">&times;</span>
+            <h3>Tell Us About Your Requirements</h3>
+            <form id="requirementsForm">
+                <div class="form-group">
+                    <label for="reqEmail">Email Address:</label>
+                    <input type="email" id="reqEmail" required placeholder="your@email.com">
+                </div>
+            
+                <div class="form-group">
+                    <label for="reqPhone">Phone Number:</label>
+                    <input type="tel" id="reqPhone" required placeholder="+1 (123) 456-7890">
+                </div>
+            
+                <div class="form-group">
+                    <label for="reqCPU">CPU Requirements:</label>
+                    <select id="reqCPU" required>
+                        <option value="">Select vCPUs</option>
+                        <option value="32">32 vCPUs</option>
+                        <option value="100">100 vCPUs</option>
+                        <option value="500">500 vCPUs</option>
+                        <option value="1000">1K vCPUs</option>
+                        <option value="5000">5K vCPUs</option>
+                        <option value="10000+">10K+ vCPUs</option>
+                    </select>
+                </div>
+            
+                <div class="form-group">
+                    <label for="reqStorage">Storage Requirements:</label>
+                    <select id="reqStorage" required>
+                        <option value="">Select Storage</option>
+                        <option value="1GB">1 GB</option>
+                        <option value="10GB">10 GB</option>
+                        <option value="100GB">100 GB</option>
+                        <option value="1TB">1 TB</option>
+                        <option value="10TB">10 TB</option>
+                        <option value="100TB">100 TB</option>
+                        <option value="1PB">1 PB</option>
+                        <option value="1EB+">1 EB+</option>
+                    </select>
+                </div>
+            
+                <div class="form-group">
+                    <label for="reqOS">Preferred OS:</label>
+                    <select id="reqOS" required>
+                        <option value="">Select OS</option>
+                        <option value="Ubuntu">Ubuntu</option>
+                        <option value="CentOS">CentOS</option>
+                        <option value="Windows">Windows</option>
+                        <option value="Debian">Debian</option>
+                        <option value="RHEL">Red Hat Enterprise Linux</option>
+                    </select>
+                </div>
+            
+                <button type="submit" class="submit-btn">Send Requirements</button>
+            </form>
+        </div>
+    </div>

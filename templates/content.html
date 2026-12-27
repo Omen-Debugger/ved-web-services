@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+
+    <title>VWS Dashboard</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/content.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/compute.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/storage.css') }}">
+
+</head>
+<body>
+    <!-- Top Navbar -->
+    <nav class="top-nav">
+        <div class="nav-left">
+            <span class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></span>
+            <span class="logo">VWS</span>
+            <button class="new-project-btn" onclick="loadContent('home')">
+                <i class="fas fa-plus"></i> New Project
+            </button>
+        </div>
+        
+        <div class="nav-right">
+            <div class="search-icon"><i class="fas fa-search"></i></div>
+            <div class="notification-icon"><i class="fas fa-bell"></i></div>
+            <div class="more-options"><i class="fas fa-ellipsis-v"></i></div>
+            <div class="theme-toggle"><i class="fas fa-moon"></i></div>
+            <div class="profile-circle" id="profileDropdown">
+                {{ user_initial }}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Left Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-nav-left">
+                <span class="menu-toggle sidebar-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </span>
+                <span class="logo">VWS</span>
+            </div>
+            <span class="sidebar-close" id="sidebarClose">
+                <i class="fas fa-times"></i>
+            </span>
+        </div>
+        <div class="sidebar-subheader">
+            <h3>Products & Services</h3>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#" data-content="apis"><i class="fas fa-code"></i> APIs & Services</a></li>
+            <li><a href="#" data-content="billing"><i class="fas fa-receipt"></i> Billing</a></li>
+            <li><a href="#" data-content="iam"><i class="fas fa-user-shield"></i> IAM & Admin</a></li>
+            <li><a href="#" data-content="compute"><i class="fas fa-server"></i> Compute Engine</a></li>
+            <li><a href="#" data-content="storage"><i class="fas fa-database"></i> Cloud Storage</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="content-area" id="contentArea">
+        <!-- Dynamic content will be loaded here -->
+    </div>
+
+    <!-- Profile Dropdown -->
+    <div class="profile-dropdown" id="profileDropdownMenu">
+        <a href="/logout">Logout</a>
+    </div>
+    <!-- Requirements Modal -->
+    <div id="requirementsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeRequirements">&times;</span>
+            <h3>Tell Us About Your Requirements</h3>
+            <form id="requirementsForm">
+                <div class="form-group">
+                    <label for="reqEmail">Email Address:</label>
+                    <input type="email" id="reqEmail" required placeholder="your@email.com">
+                </div>
+        
+                <div class="form-group">
+                    <label for="reqPhone">Phone Number:</label>
+                    <input type="tel" id="reqPhone" required placeholder="+1 (123) 456-7890">
+                </div>
+        
+                <div class="form-group">
+                    <label for="reqCPU">CPU Requirements:</label>
+                    <select id="reqCPU" required>
+                        <option value="">Select vCPUs</option>
+                        <option value="32">32 vCPUs</option>
+                        <option value="100">100 vCPUs</option>
+                        <option value="500">500 vCPUs</option>
+                        <option value="1000">1K vCPUs</option>
+                        <option value="5000">5K vCPUs</option>
+                        <option value="10000+">10K+ vCPUs</option>
+                    </select>
+                </div>
+        
+                <div class="form-group">
+                    <label for="reqStorage">Storage Requirements:</label>
+                    <select id="reqStorage" required>
+                        <option value="">Select Storage</option>
+                        <option value="1GB">1 GB</option>
+                        <option value="10GB">10 GB</option>
+                        <option value="100GB">100 GB</option>
+                        <option value="1TB">1 TB</option>
+                        <option value="10TB">10 TB</option>
+                        <option value="100TB">100 TB</option>
+                        <option value="1PB">1 PB</option>
+                        <option value="1EB+">1 EB+</option>
+                    </select>
+                </div>
+        
+                <div class="form-group">
+                    <label for="reqOS">Preferred OS:</label>
+                    <select id="reqOS" required>
+                        <option value="">Select OS</option>
+                        <option value="Ubuntu">Ubuntu</option>
+                        <option value="CentOS">CentOS</option>
+                        <option value="Windows">Windows</option>
+                        <option value="Debian">Debian</option>
+                        <option value="RHEL">Red Hat Enterprise Linux</option>
+                    </select>
+                </div>
+        
+                <button type="submit" class="submit-btn">Send Requirements</button>
+            </form>
+        </div>
+    </div>
+
+<!-- Load home.js instead of content.js since it has all the modal functionality -->
+    <script src="{{ url_for('static', filename='js/content.js') }}"></script>
+
+</body>
+</html>

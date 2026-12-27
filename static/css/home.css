@@ -1,0 +1,471 @@
+/* ===== Base Styles ===== */
+:root {
+  --primary-color: #3b80ef;
+  --primary-alt: #5793f3;
+  --text-color: #202124; /* Light mode text */
+  --bg-color: #f8f9fa; /* Light mode background */
+  --card-bg: #ffffff; /* Light mode card background */
+  --border-color: #e0e0e0; /* Light mode border */
+  --dropdown-bg: #ffffff; /* Light mode dropdown */
+}
+
+.dark-mode {
+  --primary-color: #1c3a6b;
+  --primary-alt: #2f4f83;
+  --text-color: #e8eaed; /* Dark mode text */
+  --bg-color: #121212; /* Dark mode background */
+  --card-bg: #1e1e1e; /* Dark mode card background */
+  --border-color: #333333; /* Dark mode border */
+  --dropdown-bg: #2d2e30; /* Dark mode dropdown */
+}
+
+body {
+  font-family: 'Google Sans', Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  margin: 0;
+  padding: 0;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* [Rest of the existing home.css styles remain unchanged] */
+
+.dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* ===== Welcome Card ===== */
+.welcome-card {
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-alt));
+  border-radius: 12px;
+  padding: 30px;
+  margin-bottom: 30px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.welcome-header h1 {
+  font-size: 2.2rem;
+  margin: 0 0 8px 0;
+}
+
+.welcome-header .subtitle {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin: 0;
+}
+
+.project-details {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  border-radius: 8px;
+  padding: 15px;
+  margin: 25px 0;
+}
+
+.project-info {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.9rem;
+}
+
+.project-info:last-child {
+  margin-bottom: 0;
+}
+
+.copy-btn {
+  background: none;
+  border: none;
+  color: white;
+  cursor: pointer;
+  margin-left: 10px;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.copy-btn:hover {
+  opacity: 1;
+}
+
+.dashboard-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dashboard-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: opacity 0.2s;
+}
+
+.dashboard-link:hover {
+  opacity: 0.8;
+  text-decoration: underline;
+}
+
+/* ===== Action Buttons ===== */
+.action-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin: 30px 0;
+}
+
+.action-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 15px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+/* ===== Event Section ===== */
+.event-section {
+  margin: 40px 0;
+}
+
+.event-card {
+  background-color: var(--card-bg);
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  text-align: center;
+  border: 1px solid var(--border-color);
+}
+
+.event-card h3 {
+  margin: 0 0 20px 0;
+  color: var(--primary-color);
+}
+
+.register-btn {
+  background-color: var(--primary-alt);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.register-btn:hover {
+  background-color: var(--primary-color);
+}
+
+/* ===== Quick Access ===== */
+.quick-access {
+  margin: 40px 0;
+}
+
+.quick-access h2 {
+  font-size: 1.5rem;
+  margin: 0 0 20px 0;
+  color: var(--primary-color);
+}
+
+.quick-access-buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.quick-btn {
+  background-color: var(--card-bg);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 30px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+}
+
+.quick-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.view-all-btn {
+  padding: 10px 20px;
+  border: 1px solid #4285f4;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #4285f4;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.view-all-btn:hover {
+  background-color: #4285f4;
+  color: white;
+  box-shadow: 0 2px 5px rgba(66, 133, 244, 0.3);
+  transform: translateY(-1px);
+}
+
+.view-all-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.view-all-btn i {
+  font-size: 14px;
+}
+
+/* ===== Footer ===== */
+.dashboard-footer {
+  text-align: center;
+  margin-top: 60px;
+  padding: 40px 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.dashboard-footer h2 {
+  font-size: 1.8rem;
+  margin: 0 0 10px 0;
+  color: var(--primary-color);
+}
+
+.dashboard-footer p {
+  font-size: 1.1rem;
+  margin: 0 0 20px 0;
+  opacity: 0.9;
+}
+
+.contact-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.contact-btn:hover {
+  background-color: var(--primary-alt);
+}
+
+/* ===== Modal ===== */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  overflow: auto;
+}
+
+.modal-content {
+  background-color: var(--card-bg);
+  margin: 10% auto;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--border-color);
+  position: relative;
+}
+
+.modal-content h3 {
+  margin: 0 0 20px 0;
+  font-size: 1.5rem;
+  color: var(--primary-color);
+  text-align: center;
+}
+
+.close-btn {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--text-color);
+  background: none;
+  border: none;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: var(--primary-color);
+}
+
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text-color);
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 5px rgba(59, 128, 239, 0.3);
+}
+
+.submit-btn {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 12px 16px;
+  cursor: pointer;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: background-color 0.2s, transform 0.2s;
+  box-sizing: border-box;
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-alt);
+  transform: translateY(-1px);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Specific modal adjustments */
+#requirementsModal .modal-content {
+  max-width: 550px;
+}
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed;
+  top: 50%; /* Center vertically */
+  left: 50%; /* Center horizontally */
+  transform: translate(-50%, -50%); /* Offset by half its size */
+  background-color: #4CAF50; /* Green for success */
+  color: white;
+  padding: 20px 40px; /* Larger padding for visibility */
+  border-radius: 8px;
+  z-index: 2000; /* Above modal */
+  opacity: 0;
+  font-size: 1.2rem;
+  font-weight: 500;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Animation for toast */
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1); /* Slight scale for effect */
+}
+
+/* ===== Profile Dropdown ===== */
+.profile-dropdown {
+  position: absolute;
+  right: 20px;
+  top: 60px;
+  background-color: var(--dropdown-bg);
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  padding: 10px 0;
+  display: none;
+  z-index: 1000;
+  min-width: 120px;
+}
+
+.profile-dropdown a {
+  display: block;
+  padding: 8px 20px;
+  color: #333;
+  text-decoration: none;
+}
+
+.profile-dropdown a:hover {
+  background-color: #f5f5f5;
+}
+
+body.dark-mode .profile-dropdown a {
+  color: #333;
+}
+
+body.dark-mode .profile-dropdown a:hover {
+  background-color: #f5f5f5;
+}
+
+/* ===== Responsive Adjustments ===== */
+@media (max-width: 768px) {
+  .welcome-card {
+      padding: 20px;
+  }
+  
+  .action-buttons {
+      grid-template-columns: 1fr;
+  }
+  
+  .quick-access-buttons {
+      grid-template-columns: 1fr 1fr;
+  }
+  
+  .modal-content {
+      margin: 15% auto;
+      padding: 20px;
+  }
+
+  .toast {
+      width: 80%; /* Responsive width on small screens */
+      padding: 15px 20px;
+      font-size: 1rem;
+  }
+}
