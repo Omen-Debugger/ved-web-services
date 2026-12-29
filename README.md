@@ -133,7 +133,7 @@ Install the following before running the application:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/ved-web-services.git
+git clone https://github.com/Omen-Debugger/ved-web-services.git
 cd ved-web-services
 ```
 
