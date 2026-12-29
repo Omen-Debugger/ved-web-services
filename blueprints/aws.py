@@ -1,10 +1,12 @@
 import boto3
+import os
 from flask import Blueprint, request
 
 ec2 = boto3.resource('ec2')
 ec2_client = boto3.client('ec2')
 
 aws_bp = Blueprint('aws', __name__)
+SECURITY_GROUP_ID = os.getenv("AWS_SECURITY_GROUP_ID")
 
 
 @aws_bp.route("/create_instance", methods=["POST"])
@@ -30,7 +32,7 @@ def create_instance():
         MaxCount=int(instance_count),
         InstanceType=machine_type,
         KeyName=key_name,     # Replace with your key pair name
-        SecurityGroupIds=['sg-0b19e79d310d7dd02'],  # Replace with your security group ID
+        SecurityGroupIds=[SECURITY_GROUP_ID],  # Replace with your security group ID
         #add instance_name as value
         BlockDeviceMappings=[
             {
